@@ -15,9 +15,8 @@ public partial class Game : Level
         }
         else
         {
-            // game over 
-            // tell LevelManager to get us out 
-            // switch scene to main menu
+            // game over, igore timer
+            levelManager.LoadLevel(StandardScenes.MainMenu);
         }
     }
 
@@ -25,9 +24,7 @@ public partial class Game : Level
     {
         if (@event is InputEventMouseButton btn && btn.ButtonIndex == MouseButton.Left)
         {
-            // set highscore 
-            Globals.GameManager.SetHighScore(ScoreTimer);
-            // switch to main menu
+            Globals.Game.SetHighScore (ScoreTimer);
             levelManager.LoadLevel(StandardScenes.MainMenu);
         }
     }

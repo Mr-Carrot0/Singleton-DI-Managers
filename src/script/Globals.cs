@@ -3,8 +3,8 @@ using System;
 
 public sealed class Globals
 {
-    private static GameManagerClass _gameManager;
-    public static GameManagerClass GameManager
+    private static GameManager _gameManager;
+    public static GameManager Game
     {
         get
         {

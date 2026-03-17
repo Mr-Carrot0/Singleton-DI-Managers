@@ -2,36 +2,47 @@
 
 [ext_resource type="Script" uid="uid://1fnd5f6nvnn0" path="res://src/script/Menu.cs" id="1_7gy15"]
 
-[node name="Menu" type="Control"]
+[node name="Menu" type="Control" node_paths=PackedStringArray("ScoreLabel")]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 44.0
-offset_bottom = 43.0
+anchor_right = 0.038000003
+anchor_bottom = 0.066
+offset_right = 1101.224
+offset_bottom = 600.232
 script = ExtResource("1_7gy15")
+ScoreLabel = NodePath("HBoxContainer/VBoxContainer/Highscore")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 7.4545455
-anchor_right = 15.499908
-anchor_bottom = 14.860232
-offset_right = 0.0039978027
-offset_bottom = 0.0099983215
+anchor_right = 1.0001875
+anchor_bottom = 0.9995185
+offset_right = -0.21600342
+offset_bottom = 0.31199646
 alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="PlayBtn" type="Button" parent="VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayBtn" type="Button" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Play"
 
-[node name="OptionsBtn" type="Button" parent="VBoxContainer"]
+[node name="OptionsBtn" type="Button" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Options"
 
-[node name="ExitBtn" type="Button" parent="VBoxContainer"]
+[node name="ExitBtn" type="Button" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Exit"
 
-[node name="Highscore" type="Label" parent="VBoxContainer"]
+[node name="Highscore" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Highscore: "
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/PlayBtn" to="." method="OnPlay"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/OptionsBtn" to="." method="OnOptionsClick"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/ExitBtn" to="." method="OnExit"]

@@ -4,23 +4,23 @@ using System;
 public partial class Menu : Level
 {
     [Export] Label ScoreLabel;
-    void Play()
+    void OnPlay()
     {
+        GD.PrintT(levelManager, Globals.Game);
         levelManager.LoadLevel(StandardScenes.Game);
     }
-    void Options()
+    void OnOptionsClick()
     {
         levelManager.LoadLevel(StandardScenes.Options);
     }
-    void Exit()
+    void OnExit()
     {
-        GD.PrintT(levelManager);
-        Globals.GameManager.Exit();
+       Globals.Game.Exit();
     }
-    // public override void _Ready()
-    // {
-    //     base._Ready();
-    // }
+    public override void _Ready()
+    {
+        ScoreLabel.Text += $"{Globals.Game.HighScore}";
+    }
 
 }
 
