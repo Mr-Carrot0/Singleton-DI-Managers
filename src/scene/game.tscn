@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://cw48msheqrxcq"]
+
+[ext_resource type="Script" uid="uid://d2u1qmmjpqcdy" path="res://src/script/Game.cs" id="1_4lbv0"]
+
+[node name="Game" type="Control" node_paths=PackedStringArray("ScoreLabel")]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+script = ExtResource("1_4lbv0")
+ScoreLabel = NodePath("Label")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 58.0
+offset_top = 79.0
+offset_right = 521.0
+offset_bottom = 102.0
+text = "Timer: "
